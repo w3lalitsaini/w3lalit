@@ -68,9 +68,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Premium Fonts: Space Grotesk (Display), Outfit (Headings), Inter (Body), JetBrains Mono (Technical/Labels) -->
+  <!-- Refined Typography: Manrope (Headings), Inter (Body), JetBrains Mono (Technical/Labels) -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Material Symbols for Minimalist Icons -->
@@ -404,7 +404,7 @@
            Projects (04 / PROJECTS)
            ------------------------------------------------------------- -->
     <section id="work">
-      <div class="about-grid" style="margin-bottom: 2rem;">
+      <div class="about-grid section-heading-grid">
         <div class="section-label">
           <span class="font-label-mono text-primary tech-bracket">04 / PROJECTS</span>
         </div>
@@ -775,7 +775,7 @@
            Pricing Section (06 / PRICING)
            ------------------------------------------------------------- -->
     <section id="pricing">
-      <div class="about-grid" style="margin-bottom: 2rem;">
+      <div class="about-grid section-heading-grid">
         <div class="section-label">
           <span class="font-label-mono text-primary tech-bracket">06 / PRICING</span>
         </div>
@@ -854,65 +854,124 @@
            Testimonials Section (07 / REVIEWS)
            ------------------------------------------------------------- -->
     <section id="testimonials">
-      <div class="about-grid" style="margin-bottom: 2rem;">
+      <div class="about-grid">
         <div class="section-label">
           <span class="font-label-mono text-primary tech-bracket">07 / REVIEWS</span>
         </div>
 
         <div class="about-content">
-          <h2 class="font-headline-lg">What Clients & Partners Say</h2>
-          <p class="font-body-lg">Proven track record of delivering clean, scalable products and exceeding client expectations.</p>
+          <div class="section-heading-wrap">
+            <h2 class="font-headline-lg">What Clients & Partners Say</h2>
+            <p class="font-body-lg">Proven track record of delivering clean, scalable products and exceeding client expectations.</p>
+          </div>
 
-          <div class="testimonials-grid">
-            <!-- Review 1 -->
-            <div class="testimonial-card">
-              <div class="testimonial-stars">★★★★★</div>
-              <p class="testimonial-quote">"Lalit's designs completely transformed our online presence. His attention to detail and ability to understand our brand vision was remarkable. Highly recommend for anyone looking for a sleek, user-friendly website!"</p>
-              <div class="testimonial-author">
-                <img src="assets/images/avatars/john.jpg" alt="John Doe" class="testimonial-avatar">
-                <div>
-                  <h4 class="testimonial-name">John Doe</h4>
-                  <p class="testimonial-role">CEO @ StartupX</p>
+          <!-- Interactive Testimonials Carousel -->
+          <div class="testimonial-carousel-container" role="region" aria-roledescription="carousel" aria-label="Client Testimonials">
+            <div class="testimonial-carousel-track" id="testimonialTrack">
+              <!-- Slide 1 -->
+              <div class="testimonial-slide active" role="group" aria-roledescription="slide" aria-label="1 of 4" data-index="0">
+                <div class="testimonial-card">
+                  <div class="testimonial-header">
+                    <span class="testimonial-quote-mark" aria-hidden="true">“</span>
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                      <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                  </div>
+                  <blockquote class="testimonial-quote">
+                    "Lalit's designs completely transformed our online presence. His attention to detail and ability to understand our brand vision was remarkable. Highly recommend for anyone looking for a sleek, user-friendly website!"
+                  </blockquote>
+                  <div class="testimonial-author">
+                    <img src="assets/images/avatars/john.jpg" alt="John Doe" class="testimonial-avatar" width="44" height="44" loading="lazy">
+                    <div class="testimonial-meta">
+                      <h4 class="testimonial-name">John Doe</h4>
+                      <p class="testimonial-role">CEO @ StartupX</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="2 of 4" data-index="1">
+                <div class="testimonial-card">
+                  <div class="testimonial-header">
+                    <span class="testimonial-quote-mark" aria-hidden="true">“</span>
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                      <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                  </div>
+                  <blockquote class="testimonial-quote">
+                    "The website turned out better than we imagined. Lalit was extremely professional, communicative, and delivered work that was visually stunning and optimized for conversions. We couldn’t be happier with the results."
+                  </blockquote>
+                  <div class="testimonial-author">
+                    <img src="assets/images/avatars/sara.jpg" alt="Sarah Lee" class="testimonial-avatar" width="44" height="44" loading="lazy">
+                    <div class="testimonial-meta">
+                      <h4 class="testimonial-name">Sarah Lee</h4>
+                      <p class="testimonial-role">Marketing Head @ Brandify</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="3 of 4" data-index="2">
+                <div class="testimonial-card">
+                  <div class="testimonial-header">
+                    <span class="testimonial-quote-mark" aria-hidden="true">“</span>
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                      <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                  </div>
+                  <blockquote class="testimonial-quote">
+                    "Delivered ahead of time and exceeded expectations. Lalit ensured our SaaS platform’s design was modern, lightweight, and scalable for the long term. His workflow and creativity are unmatched."
+                  </blockquote>
+                  <div class="testimonial-author">
+                    <img src="assets/images/avatars/umesh.jpg" alt="Umesh" class="testimonial-avatar" width="44" height="44" loading="lazy">
+                    <div class="testimonial-meta">
+                      <h4 class="testimonial-name">Umesh</h4>
+                      <p class="testimonial-role">Founder @ UDS</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 4 -->
+              <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="4 of 4" data-index="3">
+                <div class="testimonial-card">
+                  <div class="testimonial-header">
+                    <span class="testimonial-quote-mark" aria-hidden="true">“</span>
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                      <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                  </div>
+                  <blockquote class="testimonial-quote">
+                    "Lalit delivered a website that not only looks amazing but also performs flawlessly. From pixel-perfect UI to clean backend integrations, the whole experience was smooth and enjoyable. Truly a reliable developer!"
+                  </blockquote>
+                  <div class="testimonial-author">
+                    <img src="assets/images/avatars/priya.jpg" alt="Priya Sharma" class="testimonial-avatar" width="44" height="44" loading="lazy">
+                    <div class="testimonial-meta">
+                      <h4 class="testimonial-name">Priya Sharma</h4>
+                      <p class="testimonial-role">CTO @ TechNova</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Review 2 -->
-            <div class="testimonial-card">
-              <div class="testimonial-stars">★★★★★</div>
-              <p class="testimonial-quote">"The website turned out better than we imagined. Lalit was extremely professional, communicative, and delivered work that was visually stunning and optimized for conversions. We couldn’t be happier with the results."</p>
-              <div class="testimonial-author">
-                <img src="assets/images/avatars/sara.jpg" alt="Sarah Lee" class="testimonial-avatar">
-                <div>
-                  <h4 class="testimonial-name">Sarah Lee</h4>
-                  <p class="testimonial-role">Marketing Head @ Brandify</p>
-                </div>
+            <!-- Carousel Bottom Controls: Counter, Interactive Dots, Prev/Next Buttons -->
+            <div class="testimonial-controls">
+              <div class="testimonial-counter" id="testimonialCounter" aria-live="polite">
+                <span class="counter-active" id="testimonialCurrent">01</span>
+                <span class="counter-sep">/</span>
+                <span class="counter-total">04</span>
               </div>
-            </div>
-
-            <!-- Review 3 -->
-            <div class="testimonial-card">
-              <div class="testimonial-stars">★★★★★</div>
-              <p class="testimonial-quote">"Delivered ahead of time and exceeded expectations. Lalit ensured our SaaS platform’s design was modern, lightweight, and scalable for the long term. His workflow and creativity are unmatched."</p>
-              <div class="testimonial-author">
-                <img src="assets/images/avatars/umesh.jpg" alt="Umesh" class="testimonial-avatar">
-                <div>
-                  <h4 class="testimonial-name">Umesh</h4>
-                  <p class="testimonial-role">Founder @ UDS</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Review 4 -->
-            <div class="testimonial-card">
-              <div class="testimonial-stars">★★★★★</div>
-              <p class="testimonial-quote">"Lalit delivered a website that not only looks amazing but also performs flawlessly. From pixel-perfect UI to clean backend integrations, the whole experience was smooth and enjoyable. Truly a reliable developer!"</p>
-              <div class="testimonial-author">
-                <img src="assets/images/avatars/priya.jpg" alt="Priya Sharma" class="testimonial-avatar">
-                <div>
-                  <h4 class="testimonial-name">Priya Sharma</h4>
-                  <p class="testimonial-role">CTO @ TechNova</p>
-                </div>
+              <div class="testimonial-dots" id="testimonialDots" role="tablist" aria-label="Testimonial slides pagination"></div>
+              <div class="testimonial-arrows">
+                <button class="testimonial-btn prev" id="testimonialPrevBtn" aria-label="Previous testimonial" title="Previous">
+                  <i class="material-symbols-outlined">arrow_back</i>
+                </button>
+                <button class="testimonial-btn next" id="testimonialNextBtn" aria-label="Next testimonial" title="Next">
+                  <i class="material-symbols-outlined">arrow_forward</i>
+                </button>
               </div>
             </div>
           </div>
@@ -993,7 +1052,7 @@
            FAQ Section (09 / FAQ)
            ------------------------------------------------------------- -->
     <section id="faq">
-      <div class="about-grid" style="margin-bottom: 2rem;">
+      <div class="about-grid section-heading-grid">
         <div class="section-label">
           <span class="font-label-mono text-primary tech-bracket">09 / FAQ</span>
         </div>
@@ -1051,7 +1110,7 @@
            Contact Section (10 / CONTACT)
            ------------------------------------------------------------- -->
     <section id="contact">
-      <div class="about-grid" style="margin-bottom: 2rem;">
+      <div class="about-grid section-heading-grid">
         <div class="section-label">
           <span class="font-label-mono text-primary tech-bracket">10 / CONTACT</span>
         </div>
