@@ -3,5 +3,11 @@
   "buildCommand": "echo 'Static HTML build'",
   "outputDirectory": ".",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/projects/:slug",
+      "destination": "/project-detail.html?slug=:slug"
+    }
+  ]
 }
