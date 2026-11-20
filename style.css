@@ -1034,6 +1034,7 @@ section.section-compact {
 /* -------------------------------------------------------------
    7. Projects Showcase & List/Grid Views
    ------------------------------------------------------------- */
+.projects-filter-bar,
 .projects-toolbar {
   display: flex;
   flex-direction: column;
@@ -1046,17 +1047,21 @@ section.section-compact {
   box-shadow: var(--shadow-xs);
 }
 
+.filter-controls-top,
 .projects-search-row {
   display: flex;
   gap: 12px;
   align-items: center;
+  justify-content: space-between;
 }
 
+.filter-search-wrap,
 .search-input-wrapper {
   position: relative;
   flex: 1;
 }
 
+.filter-search-wrap i,
 .search-input-wrapper i {
   position: absolute;
   left: 12px;
@@ -1067,6 +1072,7 @@ section.section-compact {
   pointer-events: none;
 }
 
+.filter-search-input,
 .search-input {
   width: 100%;
   background: var(--color-surface-container);
@@ -1080,6 +1086,7 @@ section.section-compact {
   transition: var(--transition-fast);
 }
 
+.filter-search-input:focus,
 .search-input:focus {
   border-color: var(--color-primary);
   background: var(--color-surface);
@@ -1112,9 +1119,10 @@ section.section-compact {
   background: var(--color-primary-light);
 }
 
+.filter-categories-wrap,
 .projects-filter-row {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
@@ -1122,10 +1130,35 @@ section.section-compact {
   padding-top: 12px;
 }
 
+.filter-tags-wrap,
 .filters-pills-wrap {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
+}
+
+.tag-filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+  border: 1px solid var(--color-border-hairline);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.tag-filter-btn:hover,
+.tag-filter-btn.active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.filter-results-info {
+  margin-top: 4px;
 }
 
 .filter-btn {
@@ -1640,6 +1673,7 @@ section.section-compact {
   position: relative;
 }
 
+.timeline-marker,
 .timeline-dot {
   position: absolute;
   left: -35px;
@@ -1650,6 +1684,14 @@ section.section-compact {
   background: var(--color-primary);
   border: 2px solid var(--color-surface);
   box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.timeline-bullets {
+  list-style: disc;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .timeline-card {
@@ -1716,28 +1758,15 @@ section.section-compact {
 }
 
 /* Skills Cards with Project References */
-.skills-category-section {
-  margin-bottom: 36px;
-}
-
-.skills-category-title {
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.skills-category-title i {
-  color: var(--color-primary);
-  font-size: 1.35rem;
-}
-
+.skills-category-grid,
 .skills-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 16px;
+  margin-bottom: 24px;
 }
 
+.skill-card,
 .skill-tech-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border-hairline);
@@ -1750,6 +1779,7 @@ section.section-compact {
   gap: 8px;
 }
 
+.skill-card:hover,
 .skill-tech-card:hover {
   border-color: var(--color-border-hover);
   transform: translateY(-2px);
@@ -1762,149 +1792,138 @@ section.section-compact {
   align-items: center;
 }
 
-.skill-name {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-on-surface);
+.skill-card-icon {
+  color: var(--color-primary);
+  font-size: 1.5rem;
 }
 
-.skill-desc {
-  font-size: 0.8125rem;
-  color: var(--color-on-surface-variant);
-  line-height: 1.45;
-  flex: 1;
-}
-
+.skill-card-project,
 .skill-project-ref {
   display: flex;
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  color: var(--color-primary);
-  text-decoration: none;
+  color: var(--color-outline);
   border-top: 1px solid var(--color-border-hairline);
   padding-top: 8px;
-  margin-top: 4px;
+  margin-top: auto;
 }
 
-.skill-project-ref:hover {
-  color: var(--color-primary-dark);
+.skill-card-project a,
+.skill-project-ref a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.skill-card-project a:hover,
+.skill-project-ref a:hover {
+  text-decoration: underline;
 }
 
 /* -------------------------------------------------------------
    10. Services & Pricing Section
    ------------------------------------------------------------- */
-.services-container {
-  margin-top: 0.5rem;
-  border-top: 1px solid var(--color-border-hairline);
-}
-
-.service-row {
+.services-full-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: var(--grid-gap);
-  padding: 1.35rem 0;
-  border-bottom: 1px solid var(--color-border-hairline);
-  transition: var(--transition-fast);
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
 }
 
-.service-row:hover {
-  background-color: var(--color-primary-subtle);
-}
-
-.service-icon-col {
-  grid-column: span 1;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding-top: 2px;
-}
-
-.service-icon-col i {
-  font-size: 1.5rem;
-  color: var(--color-outline);
-  transition: var(--transition-fast);
-}
-
-.service-row:hover .service-icon-col i {
-  color: var(--color-primary);
-  transform: scale(1.08);
-}
-
-.service-title-col {
-  grid-column: span 4;
-}
-
-.service-number {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--color-primary);
-  font-weight: 700;
-  display: block;
-  margin-bottom: 2px;
-}
-
-.service-title-col h3 {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  transition: var(--transition-fast);
-}
-
-.service-row:hover .service-title-col h3 {
-  color: var(--color-primary);
-}
-
-.service-desc-col {
-  grid-column: span 7;
+.service-detail-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  transition: var(--transition-smooth);
 }
 
-.service-desc-col p {
-  font-size: 0.875rem;
-  line-height: 1.55;
+.service-detail-card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.service-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.service-card-num {
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.service-card-icon {
+  font-size: 1.75rem;
+  color: var(--color-primary);
 }
 
 .service-deliverables {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border-hairline);
+}
+
+.service-checklist {
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 8px;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 0;
+  margin: 0;
 }
 
-.service-deliverables li {
-  font-size: 0.75rem;
-  color: var(--color-outline);
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.service-checklist li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.45;
 }
 
-.service-deliverables li i {
+.service-checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
   color: var(--color-primary);
-  font-size: 0.875rem;
+  font-weight: bold;
 }
 
-.service-arrow {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 0.75rem;
+.service-card-footer {
+  margin-top: auto;
+  padding-top: 16px;
 }
 
-.service-arrow i {
-  color: var(--color-outline-variant);
-  font-size: 1.15rem;
+/* Methodology Steps */
+.methodology-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.step-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-xs);
   transition: var(--transition-fast);
 }
 
-.service-row:hover .service-arrow i {
-  color: var(--color-primary);
-  transform: translateX(4px);
+.step-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.step-num {
+  display: block;
+  font-size: 0.6875rem;
+  margin-bottom: 6px;
 }
 
 /* Pricing Grid */
