@@ -121,4 +121,54 @@ document.addEventListener('DOMContentLoaded', () => {
       window.openLightbox(src, caption);
     }
   });
+
+  // -------------------------------------------------------------
+  // Global Newsletter Form Submissions (Connected to Backend API)
+  // -------------------------------------------------------------
+  document.addEventListener('submit', async (e) => {
+    const form = e.target.closest('.newsletter-form');
+    if (!form) return;
+    e.preventDefault();
+
+    const input = form.querySelector('input[type="email"]');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (!input) return;
+
+    const email = input.value.trim();
+    if (!email) return;
+
+    const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Join';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '...';
+    }
+
+    try {
+      let result;
+      if (window.W3Api) {
+        result = await window.W3Api.subscribeNewsletter(email);
+      } else {
+        const res = await fetch('http://localhost:3000/newsletter/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        result = await res.json();
+      }
+
+      if (window.showToast) {
+        window.showToast(result.message || 'Subscribed successfully!', 'success');
+      }
+      form.reset();
+    } catch (err) {
+      if (window.showToast) {
+        window.showToast(err.message || 'Subscription failed. Please try again.', 'error');
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
+    }
+  });
 });

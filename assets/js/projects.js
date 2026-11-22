@@ -12,7 +12,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectsCountEl = document.getElementById('projectsCount');
   const emptyStateEl = document.getElementById('projectsEmptyState');
 
-  if (!projectsGrid || typeof PROJECTS_DATA === 'undefined') return;
+  if (!projectsGrid) return;
+
+  let activeProjects = typeof PROJECTS_DATA !== 'undefined' ? [...PROJECTS_DATA] : [];
+
+  // Attempt live hydration from Backend API
+  if (window.W3Api) {
+    window.W3Api.getProjects().then(backendProjects => {
+      if (backendProjects && backendProjects.length > 0) {
+        activeProjects = backendProjects;
+        renderProjects();
+      }
+    }).catch(err => {
+      console.log('Using local PROJECTS_DATA repository');
+    });
+  }
 
   let currentCategory = 'all';
   let currentTag = 'all';
@@ -22,25 +36,25 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderProjects() {
     const query = currentSearchQuery.toLowerCase().trim();
 
-    const filtered = PROJECTS_DATA.filter(project => {
+    const filtered = activeProjects.filter(project => {
       // Category match
       const matchCat = currentCategory === 'all' || project.category === currentCategory;
 
       // Tag match
-      const matchTag = currentTag === 'all' || project.tags.some(t => t.toLowerCase() === currentTag.toLowerCase());
+      const matchTag = currentTag === 'all' || (project.tags && project.tags.some(t => t.toLowerCase() === currentTag.toLowerCase()));
 
       // Search query match
       const matchQuery = !query ||
         project.title.toLowerCase().includes(query) ||
-        project.subtitle.toLowerCase().includes(query) ||
-        project.summary.toLowerCase().includes(query) ||
-        project.tags.some(t => t.toLowerCase().includes(query));
+        (project.subtitle && project.subtitle.toLowerCase().includes(query)) ||
+        (project.summary && project.summary.toLowerCase().includes(query)) ||
+        (project.tags && project.tags.some(t => t.toLowerCase().includes(query)));
 
       return matchCat && matchTag && matchQuery;
     });
 
     if (projectsCountEl) {
-      projectsCountEl.textContent = `Showing ${filtered.length} of ${PROJECTS_DATA.length} projects`;
+      projectsCountEl.textContent = `Showing ${filtered.length} of ${activeProjects.length} projects`;
     }
 
     if (filtered.length === 0) {

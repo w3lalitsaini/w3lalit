@@ -100,34 +100,44 @@ document.addEventListener('DOMContentLoaded', () => {
       formStatus.className = 'form-status status-loading';
     }
 
-    const formData = new FormData(contactForm);
+    // Prepare JSON payload
+    const payload = {
+      name: contactForm.querySelector('#name')?.value?.trim() || '',
+      email: contactForm.querySelector('#email')?.value?.trim() || '',
+      projectType: contactForm.querySelector('#projectType')?.value || 'saas',
+      subject: contactForm.querySelector('#subject')?.value?.trim() || 'Portfolio Inquiry',
+      message: contactForm.querySelector('#message')?.value?.trim() || ''
+    };
 
     try {
-      const response = await fetch(contactForm.action, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if (response.ok) {
-        if (formStatus) {
-          formStatus.textContent = 'STATUS: MESSAGE_DELIVERED_SUCCESSFULLY';
-          formStatus.className = 'form-status status-success';
-        }
-        if (window.showToast) {
-          window.showToast('Thank you! Your message has been received. I will reply within 24 hours.', 'success', 5000);
-        }
-        contactForm.reset();
-
-        setTimeout(() => {
-          if (formStatus) {
-            formStatus.textContent = 'STATUS: AWAITING_INPUT';
-            formStatus.className = 'form-status';
-          }
-        }, 8000);
+      let result;
+      if (window.W3Api) {
+        result = await window.W3Api.submitContact(payload);
       } else {
-        throw new Error('Form service error');
+        const response = await fetch('http://localhost:3000/contact/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'Submission error');
       }
+
+      if (formStatus) {
+        formStatus.textContent = 'STATUS: MESSAGE_DELIVERED_SUCCESSFULLY';
+        formStatus.className = 'form-status status-success';
+      }
+      if (window.showToast) {
+        window.showToast(result.message || 'Thank you! Your message has been received. I will reply within 24 hours.', 'success', 5000);
+      }
+      contactForm.reset();
+
+      setTimeout(() => {
+        if (formStatus) {
+          formStatus.textContent = 'STATUS: AWAITING_INPUT';
+          formStatus.className = 'form-status';
+        }
+      }, 8000);
     } catch (error) {
       console.error('Submission error:', error);
       if (formStatus) {
@@ -135,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         formStatus.className = 'form-status status-error';
       }
       if (window.showToast) {
-        window.showToast('Submission error. Please email directly to Sainilalit2751@gmail.com', 'error', 6000);
+        window.showToast(error.message || 'Submission error. Please email directly to Sainilalit2751@gmail.com', 'error', 6000);
       }
     } finally {
       if (submitBtn) {

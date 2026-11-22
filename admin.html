@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — W3 Lalit Saini | Portfolio Control Center</title>
+
+  <meta name="description" content="Administrative control center for W3 Lalit developer portfolio: manage client inquiries, newsletter subscribers, and system telemetry.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/x-icon" href="assets/images/logo.ico">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Material Symbols Icons -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Early Theme Init Script -->
+  <script src="assets/js/theme.js"></script>
+</head>
+
+<body>
+  <!-- Reading Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
+  <!-- Background Grids -->
+  <div class="grid-bg"></div>
+  <div class="blueprint-lines"></div>
+
+  <!-- Header & Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-container">
+      <a class="nav-logo" href="index.html">
+        <span class="logo-bracket">[</span>W3LALIT<span class="logo-accent">.DEV</span><span class="logo-bracket">]</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-links-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="projects.html">Projects</a>
+        <a class="nav-link" href="skills.html">Skills</a>
+        <a class="nav-link" href="experience.html">Experience</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="testimonials.html">Reviews</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="nav-link active" href="admin.html">Admin</a>
+      </nav>
+
+      <div class="nav-cta-wrap">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <i class="material-symbols-outlined theme-icon">dark_mode</i>
+        </button>
+        <a class="btn-primary nav-talk-btn" href="contact.html">Let's Talk</a>
+        <button class="nav-menu-btn" id="menuToggle" aria-label="Open Navigation Menu">
+          <i class="material-symbols-outlined">menu</i>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div class="site-drawer" id="siteDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <a class="nav-logo" href="index.html">
+          <span class="logo-bracket">[</span>W3LALIT<span class="logo-accent">.DEV</span><span class="logo-bracket">]</span>
+        </a>
+        <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu">
+          <i class="material-symbols-outlined">close</i>
+        </button>
+      </div>
+
+      <div class="drawer-links">
+        <a class="drawer-link" href="index.html">
+          <span class="menu-idx">01</span>
+          <span class="menu-text">Home</span>
+        </a>
+        <a class="drawer-link" href="about.html">
+          <span class="menu-idx">02</span>
+          <span class="menu-text">About Me</span>
+        </a>
+        <a class="drawer-link" href="projects.html">
+          <span class="menu-idx">03</span>
+          <span class="menu-text">Projects</span>
+        </a>
+        <a class="drawer-link" href="skills.html">
+          <span class="menu-idx">04</span>
+          <span class="menu-text">Skills</span>
+        </a>
+        <a class="drawer-link" href="experience.html">
+          <span class="menu-idx">05</span>
+          <span class="menu-text">Experience</span>
+        </a>
+        <a class="drawer-link" href="services.html">
+          <span class="menu-idx">06</span>
+          <span class="menu-text">Services</span>
+        </a>
+        <a class="drawer-link" href="testimonials.html">
+          <span class="menu-idx">07</span>
+          <span class="menu-text">Testimonials</span>
+        </a>
+        <a class="drawer-link" href="contact.html">
+          <span class="menu-idx">08</span>
+          <span class="menu-text">Contact</span>
+        </a>
+        <a class="drawer-link active" href="admin.html">
+          <span class="menu-idx">09</span>
+          <span class="menu-text">Admin Portal</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-wrapper" style="padding-top: 100px; padding-bottom: 80px;">
+    <div class="editorial-container">
+
+      <!-- ============================================================== -->
+      <!-- SECTION 1: AUTHENTICATION / LOGIN VIEW                         -->
+      <!-- ============================================================== -->
+      <section id="adminLoginSection" class="card-editorial p-5 max-w-lg mx-auto" style="display: block;">
+        <div class="text-center mb-4">
+          <span class="font-label-mono text-primary tech-bracket">ADMIN ACCESS</span>
+          <h1 class="font-headline-md mt-2 mb-2">Portfolio Control Portal</h1>
+          <p class="font-body-sm text-muted">Sign in with administrative credentials to inspect client inquiries, newsletter subscriptions, and live API telemetry.</p>
+        </div>
+
+        <form id="adminLoginForm" novalidate>
+          <div class="form-group mb-3">
+            <label for="adminEmail" class="font-label-mono">ADMIN EMAIL</label>
+            <input type="email" id="adminEmail" class="form-input" placeholder="e.g. Sainilalit2751@gmail.com" value="sainilalit2751@gmail.com" required autocomplete="username">
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="adminPassword" class="font-label-mono">PASSWORD</label>
+            <input type="password" id="adminPassword" class="form-input" placeholder="••••••••••••" required autocomplete="current-password">
+          </div>
+
+          <div id="loginErrorAlert" class="form-error font-label-mono text-danger mb-3" style="display: none;"></div>
+
+          <button type="submit" id="adminLoginBtn" class="btn-primary w-full justify-center">
+            <span>AUTHENTICATE & ENTER</span>
+            <i class="material-symbols-outlined">login</i>
+          </button>
+        </form>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- SECTION 2: AUTHENTICATED DASHBOARD VIEW                        -->
+      <!-- ============================================================== -->
+      <section id="adminDashboardSection" style="display: none;">
+        
+        <!-- Header Bar -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-4" style="gap: 16px;">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="status-indicator"></span>
+              <span class="font-label-mono text-primary">ADMIN DASHBOARD</span>
+              <span class="font-label-mono text-muted">•</span>
+              <span class="font-label-mono" id="adminUserBadge">Lalit Saini</span>
+            </div>
+            <h1 class="font-headline-md">Portfolio Telemetry & Inquiries</h1>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="adminRefreshBtn" class="btn-outline" style="padding: 6px 14px; font-size: 0.8rem;">
+              <i class="material-symbols-outlined" style="font-size: 1rem;">refresh</i>
+              <span>Refresh</span>
+            </button>
+            <button id="adminLogoutBtn" class="btn-outline" style="padding: 6px 14px; font-size: 0.8rem; border-color: var(--color-error); color: var(--color-error);">
+              <i class="material-symbols-outlined" style="font-size: 1rem;">logout</i>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Telemetry Status Banner -->
+        <div class="card-editorial p-4 mb-4 flex flex-col md:flex-row justify-between items-center" style="gap: 12px; background: var(--color-surface-variant, rgba(0,0,0,0.03));">
+          <div class="flex items-center gap-3">
+            <span class="bento-badge" id="apiStatusBadge">API: CONNECTING</span>
+            <span class="font-body-sm text-muted" id="dbStatusDesc">Database State: Checking connection...</span>
+          </div>
+          <div class="font-label-mono text-muted" style="font-size: 0.75rem;" id="apiUptimeBadge">
+            ENDPOINT: http://localhost:3000
+          </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="mb-5" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+          <div class="card-editorial p-4">
+            <span class="font-label-mono text-muted">TOTAL INQUIRIES</span>
+            <div class="font-headline-md mt-1" id="metricTotalContacts">0</div>
+          </div>
+          <div class="card-editorial p-4">
+            <span class="font-label-mono text-primary">UNREAD INQUIRIES</span>
+            <div class="font-headline-md mt-1 text-primary" id="metricUnreadContacts">0</div>
+          </div>
+          <div class="card-editorial p-4">
+            <span class="font-label-mono text-muted">SUBSCRIBERS</span>
+            <div class="font-headline-md mt-1" id="metricSubscribers">0</div>
+          </div>
+          <div class="card-editorial p-4">
+            <span class="font-label-mono text-muted">PROJECTS ACTIVE</span>
+            <div class="font-headline-md mt-1" id="metricProjects">10</div>
+          </div>
+        </div>
+
+        <!-- Tabs: Inquiries vs Subscribers -->
+        <div class="flex items-center gap-2 mb-3" style="border-bottom: 1px solid var(--color-border-hairline); padding-bottom: 8px;">
+          <button id="tabInquiriesBtn" class="btn-primary" style="padding: 6px 14px; font-size: 0.8125rem;">
+            <span>Contact Inquiries</span>
+          </button>
+          <button id="tabSubscribersBtn" class="btn-outline" style="padding: 6px 14px; font-size: 0.8125rem;">
+            <span>Newsletter Subscribers</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Contact Inquiries Container -->
+        <div id="inquiriesTabPane">
+          <div id="inquiriesLoading" class="p-5 text-center font-label-mono text-muted">
+            <span class="spinner-sm"></span> Loading client inquiries...
+          </div>
+          <div id="inquiriesEmpty" class="card-editorial p-5 text-center font-body-md text-muted" style="display: none;">
+            No contact submissions found.
+          </div>
+          <div id="inquiriesList" class="flex flex-col gap-3"></div>
+        </div>
+
+        <!-- Tab 2: Subscribers Container -->
+        <div id="subscribersTabPane" style="display: none;">
+          <div class="flex justify-between items-center mb-3">
+            <span class="font-label-mono text-muted" id="subscribersCountLabel">Subscribers</span>
+            <button id="copySubscribersBtn" class="btn-outline" style="padding: 4px 10px; font-size: 0.75rem;">
+              <i class="material-symbols-outlined" style="font-size: 0.9rem;">content_copy</i>
+              <span>Copy All Emails</span>
+            </button>
+          </div>
+          <div id="subscribersList" class="card-editorial p-4"></div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="main-wrapper">
+      <div class="footer-top">
+        <div class="footer-cta">
+          <p class="font-headline-lg mb-2">Let's build something exceptional together.</p>
+          <p class="font-body-md text-muted mb-3">Available for freelance contracts, full-time engineering roles, and technical consulting worldwide.</p>
+          <a class="footer-email-link" href="mailto:Sainilalit2751@gmail.com">Sainilalit2751@gmail.com</a>
+        </div>
+
+        <div class="footer-newsletter">
+          <span class="font-label-mono text-primary mb-2 block">Stay Connected</span>
+          <p class="font-body-md mb-4 text-muted">Get updates on new SaaS builds, technical write-ups, and architectural patterns.</p>
+          <form class="newsletter-form">
+            <input type="email" class="form-input" placeholder="Enter your email" required>
+            <button type="submit" class="btn-primary" style="padding: 8px 16px;">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <span class="footer-logo">W3LALIT</span>
+          <p class="footer-copyright">© <span class="current-year">2026</span> LALIT SAINI (W3LALITSAINI) — SIKAR, RAJASTHAN, INDIA.</p>
+        </div>
+
+        <div class="footer-socials">
+          <a class="footer-social-link" href="https://github.com/w3lalitsaini" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="footer-social-link" href="https://linkedin.com/in/w3lalitsaini" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="footer-social-link" href="https://instagram.com/w3lalitsaini" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="footer-social-link" href="admin.html">Admin Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top" title="Back to top">
+    <i class="material-symbols-outlined">arrow_upward</i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
