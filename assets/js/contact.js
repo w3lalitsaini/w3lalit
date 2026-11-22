@@ -104,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const payload = {
       name: contactForm.querySelector('#name')?.value?.trim() || '',
       email: contactForm.querySelector('#email')?.value?.trim() || '',
+      phone: contactForm.querySelector('#phone')?.value?.trim() || '',
       projectType: contactForm.querySelector('#projectType')?.value || 'saas',
       subject: contactForm.querySelector('#subject')?.value?.trim() || 'Portfolio Inquiry',
       message: contactForm.querySelector('#message')?.value?.trim() || ''

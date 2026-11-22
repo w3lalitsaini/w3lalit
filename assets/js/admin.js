@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div class="flex flex-wrap gap-2 mb-2 font-label-mono text-muted" style="font-size: 0.8rem;">
             <span><strong style="color: var(--color-on-surface);">Email:</strong> <a href="mailto:${encodeURIComponent(c.email)}" class="text-primary">${escapeHtml(c.email)}</a></span>
-            ${c.phone ? `<span>• <strong>Phone:</strong> ${escapeHtml(c.phone)}</span>` : ''}
+            ${c.phone ? `<span>• <strong>Phone:</strong> <a href="tel:${encodeURIComponent(c.phone)}" class="text-primary">${escapeHtml(c.phone)}</a></span>` : ''}
             <span>• <strong>Scope:</strong> ${escapeHtml(c.niche || c.projectType || 'General')}</span>
             <span>• <strong>Subject:</strong> ${escapeHtml(c.subject || 'Inquiry')}</span>
           </div>
@@ -314,6 +314,16 @@ document.addEventListener('DOMContentLoaded', () => {
               <i class="material-symbols-outlined" style="font-size: 0.9rem;">reply</i>
               <span>Reply via Email</span>
             </a>
+            ${c.phone ? `
+              <a href="tel:${encodeURIComponent(c.phone)}" class="btn-outline btn-sm" style="padding: 4px 10px; font-size: 0.75rem;">
+                <i class="material-symbols-outlined" style="font-size: 0.9rem;">call</i>
+                <span>Call</span>
+              </a>
+              <a href="https://wa.me/${encodeURIComponent(c.phone.replace(/[^\d]/g, ''))}?text=${encodeURIComponent('Hi ' + c.name + ', thank you for reaching out via my portfolio regarding ' + (c.subject || 'your project') + '!')}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm" style="padding: 4px 10px; font-size: 0.75rem; border-color: #25D366; color: #25D366;">
+                <i class="material-symbols-outlined" style="font-size: 0.9rem;">chat</i>
+                <span>WhatsApp</span>
+              </a>
+            ` : ''}
             <button class="btn-outline btn-sm action-delete-contact" style="padding: 4px 10px; font-size: 0.75rem; margin-left: auto; border-color: var(--color-error); color: var(--color-error);">
               <i class="material-symbols-outlined" style="font-size: 0.9rem;">delete</i>
               <span>Delete</span>
