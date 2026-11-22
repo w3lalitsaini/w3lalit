@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Portal — W3 Lalit Saini | Portfolio Control Center</title>
 
-  <meta name="description" content="Administrative control center for W3 Lalit developer portfolio: manage client inquiries, newsletter subscribers, and system telemetry.">
+  <meta name="description" content="Administrative control center for W3 Lalit developer portfolio: manage client inquiries, add projects, update resume, manage skills, and test email notifications.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/x-icon" href="assets/images/logo.ico">
 
@@ -134,18 +134,18 @@
         <div class="text-center mb-4">
           <span class="font-label-mono text-primary tech-bracket">ADMIN ACCESS</span>
           <h1 class="font-headline-md mt-2 mb-2">Portfolio Control Portal</h1>
-          <p class="font-body-sm text-muted">Sign in with administrative credentials to inspect client inquiries, newsletter subscriptions, and live API telemetry.</p>
+          <p class="font-body-sm text-muted">Sign in with administrative credentials to manage client inquiries, publish projects, update skills & resume, and inspect live API telemetry.</p>
         </div>
 
         <form id="adminLoginForm" novalidate>
           <div class="form-group mb-3">
             <label for="adminEmail" class="font-label-mono">ADMIN EMAIL</label>
-            <input type="email" id="adminEmail" class="form-input" placeholder="e.g. Sainilalit2751@gmail.com" value="sainilalit2751@gmail.com" required autocomplete="username">
+            <input type="email" id="adminEmail" class="form-input" placeholder="e.g. sainilalit2751@gmail.com" value="sainilalit2751@gmail.com" required autocomplete="username">
           </div>
 
           <div class="form-group mb-4">
             <label for="adminPassword" class="font-label-mono">PASSWORD</label>
-            <input type="password" id="adminPassword" class="form-input" placeholder="••••••••••••" required autocomplete="current-password">
+            <input type="password" id="adminPassword" class="form-input" placeholder="••••••••••••" value="LalitAdmin@2026" required autocomplete="current-password">
           </div>
 
           <div id="loginErrorAlert" class="form-error font-label-mono text-danger mb-3" style="display: none;"></div>
@@ -167,14 +167,14 @@
           <div>
             <div class="flex items-center gap-2 mb-1">
               <span class="status-indicator"></span>
-              <span class="font-label-mono text-primary">ADMIN DASHBOARD</span>
+              <span class="font-label-mono text-primary">ADMIN CONTROL CENTER</span>
               <span class="font-label-mono text-muted">•</span>
               <span class="font-label-mono" id="adminUserBadge">Lalit Saini</span>
             </div>
-            <h1 class="font-headline-md">Portfolio Telemetry & Inquiries</h1>
+            <h1 class="font-headline-md">Portfolio Telemetry & Management</h1>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <button id="adminRefreshBtn" class="btn-outline" style="padding: 6px 14px; font-size: 0.8rem;">
               <i class="material-symbols-outlined" style="font-size: 1rem;">refresh</i>
               <span>Refresh</span>
@@ -193,12 +193,12 @@
             <span class="font-body-sm text-muted" id="dbStatusDesc">Database State: Checking connection...</span>
           </div>
           <div class="font-label-mono text-muted" style="font-size: 0.75rem;" id="apiUptimeBadge">
-            ENDPOINT: http://localhost:3000
+            ENDPOINT: LIVE
           </div>
         </div>
 
         <!-- Metrics Cards -->
-        <div class="mb-5" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+        <div class="mb-5" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
           <div class="card-editorial p-4">
             <span class="font-label-mono text-muted">TOTAL INQUIRIES</span>
             <div class="font-headline-md mt-1" id="metricTotalContacts">0</div>
@@ -208,38 +208,333 @@
             <div class="font-headline-md mt-1 text-primary" id="metricUnreadContacts">0</div>
           </div>
           <div class="card-editorial p-4">
+            <span class="font-label-mono text-muted">ACTIVE PROJECTS</span>
+            <div class="font-headline-md mt-1" id="metricProjects">10</div>
+          </div>
+          <div class="card-editorial p-4">
+            <span class="font-label-mono text-muted">SKILLS LOGGED</span>
+            <div class="font-headline-md mt-1" id="metricSkills">10</div>
+          </div>
+          <div class="card-editorial p-4">
             <span class="font-label-mono text-muted">SUBSCRIBERS</span>
             <div class="font-headline-md mt-1" id="metricSubscribers">0</div>
           </div>
-          <div class="card-editorial p-4">
-            <span class="font-label-mono text-muted">PROJECTS ACTIVE</span>
-            <div class="font-headline-md mt-1" id="metricProjects">10</div>
+        </div>
+
+        <!-- Multi-Feature Tabs Navigation -->
+        <div class="flex items-center gap-2 mb-4 flex-wrap" style="border-bottom: 1px solid var(--color-border-hairline); padding-bottom: 10px;">
+          <button id="tabInquiriesBtn" class="btn-primary tab-trigger active" data-tab="inquiries" style="padding: 7px 16px; font-size: 0.8125rem;">
+            <i class="material-symbols-outlined" style="font-size: 1rem;">mail</i>
+            <span>Inquiries</span>
+          </button>
+          <button id="tabProjectsBtn" class="btn-outline tab-trigger" data-tab="projects" style="padding: 7px 16px; font-size: 0.8125rem;">
+            <i class="material-symbols-outlined" style="font-size: 1rem;">rocket_launch</i>
+            <span>Add Projects</span>
+          </button>
+          <button id="tabSkillsBtn" class="btn-outline tab-trigger" data-tab="skills" style="padding: 7px 16px; font-size: 0.8125rem;">
+            <i class="material-symbols-outlined" style="font-size: 1rem;">code</i>
+            <span>Manage Skills</span>
+          </button>
+          <button id="tabResumeBtn" class="btn-outline tab-trigger" data-tab="resume" style="padding: 7px 16px; font-size: 0.8125rem;">
+            <i class="material-symbols-outlined" style="font-size: 1rem;">description</i>
+            <span>Update Resume</span>
+          </button>
+          <button id="tabSubscribersBtn" class="btn-outline tab-trigger" data-tab="subscribers" style="padding: 7px 16px; font-size: 0.8125rem;">
+            <i class="material-symbols-outlined" style="font-size: 1rem;">mark_email_read</i>
+            <span>Subscribers & Email</span>
+          </button>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 1: INQUIRIES & CONTACT SUBMISSIONS                         -->
+        <!-- ============================================================== -->
+        <div id="inquiriesTabPane" class="tab-pane">
+          <div class="flex flex-col md:flex-row justify-between items-center mb-3" style="gap: 12px;">
+            <div class="flex items-center gap-2">
+              <span class="font-label-mono text-muted">Filter:</span>
+              <button class="btn-outline btn-sm filter-inquiries active" data-filter="all" style="padding: 3px 10px; font-size: 0.75rem;">All</button>
+              <button class="btn-outline btn-sm filter-inquiries" data-filter="unread" style="padding: 3px 10px; font-size: 0.75rem;">Unread Only</button>
+              <button class="btn-outline btn-sm filter-inquiries" data-filter="read" style="padding: 3px 10px; font-size: 0.75rem;">Read</button>
+            </div>
+            <div style="position: relative; width: 100%; max-width: 280px;">
+              <input type="text" id="inquirySearchInput" class="form-input" placeholder="Search inquiries..." style="padding-left: 28px; font-size: 0.8125rem;">
+              <i class="material-symbols-outlined search-icon" style="position: absolute; left: 4px; top: 8px; font-size: 1rem; color: var(--color-outline);">search</i>
+            </div>
           </div>
-        </div>
 
-        <!-- Tabs: Inquiries vs Subscribers -->
-        <div class="flex items-center gap-2 mb-3" style="border-bottom: 1px solid var(--color-border-hairline); padding-bottom: 8px;">
-          <button id="tabInquiriesBtn" class="btn-primary" style="padding: 6px 14px; font-size: 0.8125rem;">
-            <span>Contact Inquiries</span>
-          </button>
-          <button id="tabSubscribersBtn" class="btn-outline" style="padding: 6px 14px; font-size: 0.8125rem;">
-            <span>Newsletter Subscribers</span>
-          </button>
-        </div>
-
-        <!-- Tab 1: Contact Inquiries Container -->
-        <div id="inquiriesTabPane">
           <div id="inquiriesLoading" class="p-5 text-center font-label-mono text-muted">
             <span class="spinner-sm"></span> Loading client inquiries...
           </div>
           <div id="inquiriesEmpty" class="card-editorial p-5 text-center font-body-md text-muted" style="display: none;">
-            No contact submissions found.
+            No client contact submissions matching criteria.
           </div>
           <div id="inquiriesList" class="flex flex-col gap-3"></div>
         </div>
 
-        <!-- Tab 2: Subscribers Container -->
-        <div id="subscribersTabPane" style="display: none;">
+        <!-- ============================================================== -->
+        <!-- TAB 2: PROJECTS MANAGEMENT (ADD & EDIT PROJECTS)               -->
+        <!-- ============================================================== -->
+        <div id="projectsTabPane" class="tab-pane" style="display: none;">
+          
+          <!-- Add Project Accordion / Box -->
+          <div class="card-editorial p-4 mb-4" style="background: var(--color-surface-variant, rgba(0,0,0,0.02));">
+            <div class="flex justify-between items-center cursor-pointer" id="toggleAddProjectBtn">
+              <div class="flex items-center gap-2">
+                <i class="material-symbols-outlined text-primary">add_circle</i>
+                <h3 class="font-headline-sm" style="margin: 0; font-size: 1.1rem;">Add New Portfolio Project</h3>
+              </div>
+              <button class="btn-outline btn-sm" id="toggleAddProjectIcon" style="padding: 4px 10px; font-size: 0.75rem;">
+                <span>Open Form</span>
+                <i class="material-symbols-outlined">expand_more</i>
+              </button>
+            </div>
+
+            <form id="addProjectForm" class="mt-4" style="display: none;" novalidate>
+              <div class="grid grid-2 gap-3 mb-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+                <div class="form-group">
+                  <label for="projectTitle" class="font-label-mono">PROJECT TITLE <span class="text-primary">*</span></label>
+                  <input type="text" id="projectTitle" class="form-input" placeholder="e.g. NextGen SaaS Analytics" required>
+                </div>
+                <div class="form-group">
+                  <label for="projectSubtitle" class="font-label-mono">TAGLINE / SUBTITLE</label>
+                  <input type="text" id="projectSubtitle" class="form-input" placeholder="e.g. Real-Time Telemetry Dashboard">
+                </div>
+              </div>
+
+              <div class="grid grid-3 gap-3 mb-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                <div class="form-group">
+                  <label for="projectCategory" class="font-label-mono">CATEGORY <span class="text-primary">*</span></label>
+                  <select id="projectCategory" class="form-input">
+                    <option value="saas">SaaS Application</option>
+                    <option value="ecommerce">E-Commerce</option>
+                    <option value="full-stack">Full-Stack Web App</option>
+                    <option value="frontend">Frontend / Creative</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="projectYear" class="font-label-mono">YEAR</label>
+                  <input type="text" id="projectYear" class="form-input" placeholder="2026" value="2026">
+                </div>
+                <div class="form-group flex items-center gap-2" style="padding-top: 24px;">
+                  <input type="checkbox" id="projectFeatured" style="width: 18px; height: 18px; cursor: pointer;">
+                  <label for="projectFeatured" class="font-label-mono" style="cursor: pointer;">FEATURE ON HOME</label>
+                </div>
+              </div>
+
+              <div class="grid grid-2 gap-3 mb-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+                <div class="form-group">
+                  <label for="projectLiveLink" class="font-label-mono">LIVE DEMO URL</label>
+                  <input type="url" id="projectLiveLink" class="form-input" placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                  <label for="projectGithubLink" class="font-label-mono">GITHUB REPO URL</label>
+                  <input type="url" id="projectGithubLink" class="form-input" placeholder="https://github.com/w3lalitsaini/repo">
+                </div>
+              </div>
+
+              <div class="grid grid-2 gap-3 mb-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+                <div class="form-group">
+                  <label for="projectImage" class="font-label-mono">IMAGE ASSET / URL</label>
+                  <input type="text" id="projectImage" class="form-input" placeholder="assets/images/projects/Movie.jpg">
+                </div>
+                <div class="form-group">
+                  <label for="projectTags" class="font-label-mono">TECH TAGS (COMMA SEPARATED) <span class="text-primary">*</span></label>
+                  <input type="text" id="projectTags" class="form-input" placeholder="React, Next.js, Node.js, Express, MongoDB" required>
+                </div>
+              </div>
+
+              <div class="form-group mb-3">
+                <label for="projectSummary" class="font-label-mono">SUMMARY / CARD EXCERPT <span class="text-primary">*</span></label>
+                <textarea id="projectSummary" class="form-input" rows="2" placeholder="Brief 1-2 sentence overview shown on project cards..." required></textarea>
+              </div>
+
+              <div class="form-group mb-3">
+                <label for="projectOverview" class="font-label-mono">TECHNICAL OVERVIEW</label>
+                <textarea id="projectOverview" class="form-input" rows="3" placeholder="Detailed architectural breakdown for case study page..."></textarea>
+              </div>
+
+              <div class="grid grid-2 gap-3 mb-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+                <div class="form-group">
+                  <label for="projectFeatures" class="font-label-mono">KEY FEATURES (1 PER LINE)</label>
+                  <textarea id="projectFeatures" class="form-input" rows="3" placeholder="Server-side rendering&#10;JWT authentication&#10;Sub-second response caching"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="projectChallenges" class="font-label-mono">CHALLENGES & SOLUTIONS (1 PER LINE)</label>
+                  <textarea id="projectChallenges" class="form-input" rows="3" placeholder="Handling concurrent client traffic&#10;Optimizing Core Web Vitals"></textarea>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button type="submit" id="saveProjectBtn" class="btn-primary" style="padding: 8px 20px;">
+                  <i class="material-symbols-outlined">publish</i>
+                  <span>Publish Project</span>
+                </button>
+                <button type="button" id="cancelProjectBtn" class="btn-outline" style="padding: 8px 16px;">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Active Projects List -->
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="font-headline-sm" style="margin: 0;">Published Portfolio Projects (<span id="projectCountBadge">0</span>)</h3>
+            <span class="font-label-mono text-muted" style="font-size: 0.75rem;">Instant sync to MongoDB & frontend</span>
+          </div>
+
+          <div id="adminProjectsList" class="grid grid-2 gap-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;"></div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 3: SKILLS MANAGEMENT                                       -->
+        <!-- ============================================================== -->
+        <div id="skillsTabPane" class="tab-pane" style="display: none;">
+          
+          <!-- Add Skill Box -->
+          <div class="card-editorial p-4 mb-4" style="background: var(--color-surface-variant, rgba(0,0,0,0.02));">
+            <div class="flex justify-between items-center cursor-pointer" id="toggleAddSkillBtn">
+              <div class="flex items-center gap-2">
+                <i class="material-symbols-outlined text-primary">add_circle</i>
+                <h3 class="font-headline-sm" style="margin: 0; font-size: 1.1rem;">Include New Technical Skill</h3>
+              </div>
+              <button class="btn-outline btn-sm" id="toggleAddSkillIcon" style="padding: 4px 10px; font-size: 0.75rem;">
+                <span>Open Form</span>
+                <i class="material-symbols-outlined">expand_more</i>
+              </button>
+            </div>
+
+            <form id="addSkillForm" class="mt-4" style="display: none;" novalidate>
+              <div class="grid grid-3 gap-3 mb-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                <div class="form-group">
+                  <label for="skillName" class="font-label-mono">SKILL / TECHNOLOGY <span class="text-primary">*</span></label>
+                  <input type="text" id="skillName" class="form-input" placeholder="e.g. GraphQL, Docker, PostgreSQL" required>
+                </div>
+                <div class="form-group">
+                  <label for="skillCategory" class="font-label-mono">CATEGORY <span class="text-primary">*</span></label>
+                  <select id="skillCategory" class="form-input">
+                    <option value="frontend">Frontend & Client</option>
+                    <option value="backend">Backend & APIs</option>
+                    <option value="database">Database & Storage</option>
+                    <option value="tools">Tools, DevOps & Cloud</option>
+                    <option value="architecture">Architecture & Patterns</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="skillBadge" class="font-label-mono">BADGE / PILL LABEL</label>
+                  <input type="text" id="skillBadge" class="form-input" placeholder="e.g. RUNTIME, QUERY, ORM" value="TECH">
+                </div>
+              </div>
+
+              <div class="grid grid-2 gap-3 mb-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+                <div class="form-group">
+                  <label for="skillIcon" class="font-label-mono">ICON NAME (Material Symbols)</label>
+                  <input type="text" id="skillIcon" class="form-input" placeholder="code, database, terminal, dns" value="code">
+                </div>
+                <div class="form-group">
+                  <label for="skillUsedIn" class="font-label-mono">USED IN PROJECTS (COMMA SEPARATED)</label>
+                  <input type="text" id="skillUsedIn" class="form-input" placeholder="Atoz Movies, Shayam Cafe, Devfolio">
+                </div>
+              </div>
+
+              <div class="form-group mb-4">
+                <label for="skillDescription" class="font-label-mono">TECHNICAL DESCRIPTION <span class="text-primary">*</span></label>
+                <textarea id="skillDescription" class="form-input" rows="2" placeholder="Explain your architectural competency and real-world usage..." required></textarea>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button type="submit" id="saveSkillBtn" class="btn-primary" style="padding: 8px 20px;">
+                  <i class="material-symbols-outlined">add_task</i>
+                  <span>Add Skill</span>
+                </button>
+                <button type="button" id="cancelSkillBtn" class="btn-outline" style="padding: 8px 16px;">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Active Skills Grid -->
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="font-headline-sm" style="margin: 0;">Active Technology Stack (<span id="skillsCountBadge">0</span>)</h3>
+            <span class="font-label-mono text-muted" style="font-size: 0.75rem;">Categorized on skills.html</span>
+          </div>
+
+          <div id="adminSkillsList" class="grid grid-2 gap-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;"></div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 4: RESUME MANAGER (UPLOAD & UPDATE PDF)                    -->
+        <!-- ============================================================== -->
+        <div id="resumeTabPane" class="tab-pane" style="display: none;">
+          <div class="card-editorial p-5 max-w-lg mx-auto">
+            <div class="text-center mb-4">
+              <i class="material-symbols-outlined text-primary" style="font-size: 2.5rem;">description</i>
+              <h3 class="font-headline-md mt-1 mb-1">Official Resume & CV Manager</h3>
+              <p class="font-body-sm text-muted">Upload and update your official PDF resume. The new version will be immediately available across download links on the About, Experience, and Hero sections.</p>
+            </div>
+
+            <!-- Current Resume Details -->
+            <div class="card-editorial p-4 mb-4" style="background: var(--color-surface-variant, rgba(0,0,0,0.02)); border-left: 3px solid var(--color-primary);">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-label-mono text-primary">// CURRENT ACTIVE RESUME</span>
+                <span class="font-label-mono text-muted" id="resumeStatusBadge">Active</span>
+              </div>
+              <div class="font-headline-sm mb-1" id="resumeFileName">Lalit_Resume.pdf</div>
+              <div class="font-label-mono text-muted" style="font-size: 0.75rem;" id="resumeMetaText">Checking file metadata...</div>
+              
+              <div class="flex items-center gap-2 mt-3">
+                <a href="assets/Lalit_Resume.pdf" id="previewResumeBtn" target="_blank" class="btn-outline btn-sm" style="padding: 4px 12px; font-size: 0.75rem;">
+                  <i class="material-symbols-outlined" style="font-size: 0.9rem;">visibility</i>
+                  <span>Preview PDF</span>
+                </a>
+                <a href="assets/Lalit_Resume.pdf" id="downloadResumeBtn" download="Lalit_Saini_Resume.pdf" class="btn-primary btn-sm" style="padding: 4px 12px; font-size: 0.75rem;">
+                  <i class="material-symbols-outlined" style="font-size: 0.9rem;">download</i>
+                  <span>Download File</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Upload Form -->
+            <form id="resumeUploadForm" enctype="multipart/form-data">
+              <div class="form-group mb-3">
+                <label for="resumeFileInput" class="font-label-mono">SELECT NEW PDF RESUME FILE</label>
+                <input type="file" id="resumeFileInput" name="resume" accept="application/pdf" class="form-input" style="padding: 10px 0; cursor: pointer;" required>
+                <span class="font-label-mono text-muted" style="font-size: 0.7rem; display: block; margin-top: 4px;">Formats accepted: .pdf (Maximum 15MB)</span>
+              </div>
+
+              <div id="resumeUploadAlert" class="font-label-mono mb-3" style="font-size: 0.8rem; display: none;"></div>
+
+              <button type="submit" id="uploadResumeBtn" class="btn-primary w-full justify-center">
+                <i class="material-symbols-outlined">cloud_upload</i>
+                <span>Upload & Deploy Resume</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 5: SUBSCRIBERS & EMAIL NOTIFICATIONS                       -->
+        <!-- ============================================================== -->
+        <div id="subscribersTabPane" class="tab-pane" style="display: none;">
+          
+          <!-- Email Notification Diagnostics Card -->
+          <div class="card-editorial p-4 mb-4" style="background: var(--color-surface-variant, rgba(0,0,0,0.02)); border-left: 3px solid #2563eb;">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center" style="gap: 12px;">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <i class="material-symbols-outlined text-primary">mark_email_unread</i>
+                  <h3 class="font-headline-sm" style="margin: 0; font-size: 1.05rem;">Contact Submission Email Pipeline</h3>
+                </div>
+                <p class="font-body-sm text-muted" style="margin: 0;">
+                  Submissions automatically send client inquiry details to: <strong style="color: var(--color-on-surface);">sainilalit2751@gmail.com</strong>
+                </p>
+              </div>
+
+              <button id="sendTestEmailBtn" class="btn-primary btn-sm" style="padding: 6px 14px; font-size: 0.8rem; white-space: nowrap;">
+                <i class="material-symbols-outlined" style="font-size: 1rem;">send</i>
+                <span>Send Test Email to Lalit</span>
+              </button>
+            </div>
+            <div id="testEmailStatus" class="font-label-mono mt-2" style="font-size: 0.8rem; display: none;"></div>
+          </div>
+
+          <!-- Subscribers Listing -->
           <div class="flex justify-between items-center mb-3">
             <span class="font-label-mono text-muted" id="subscribersCountLabel">Subscribers</span>
             <button id="copySubscribersBtn" class="btn-outline" style="padding: 4px 10px; font-size: 0.75rem;">

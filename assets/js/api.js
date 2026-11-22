@@ -233,6 +233,126 @@
       if (!res.ok) throw new Error(data.message || 'Failed to fetch subscribers');
       return data.data || [];
     },
+
+    /**
+     * Project Management (Create / Delete)
+     */
+    async createProject(token, projectData) {
+      const res = await fetch(`${this.baseUrl}/projects`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(projectData),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to create project');
+      return data;
+    },
+
+    async deleteProject(token, id) {
+      const res = await fetch(`${this.baseUrl}/projects/${id}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to delete project');
+      return data;
+    },
+
+    /**
+     * Skills Management (Fetch / Create / Delete)
+     */
+    async getSkills(category = 'all') {
+      try {
+        const url = `${this.baseUrl}/api/skills${category && category !== 'all' ? '?category=' + category : ''}`;
+        const res = await fetch(url, { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('Failed to fetch skills');
+        const data = await res.json();
+        return data.data || [];
+      } catch (err) {
+        console.warn('API getSkills failed:', err.message);
+        return [];
+      }
+    },
+
+    async createSkill(token, skillData) {
+      const res = await fetch(`${this.baseUrl}/skills`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(skillData),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to create skill');
+      return data;
+    },
+
+    async deleteSkill(token, id) {
+      const res = await fetch(`${this.baseUrl}/skills/${id}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to delete skill');
+      return data;
+    },
+
+    /**
+     * Resume Management (Upload / Info)
+     */
+    async uploadResume(token, formData) {
+      const res = await fetch(`${this.baseUrl}/admin/resume`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to upload resume');
+      return data;
+    },
+
+    async getResumeInfo(token) {
+      const res = await fetch(`${this.baseUrl}/admin/resume-info`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to fetch resume info');
+      return data;
+    },
+
+    /**
+     * Diagnostic Test Email Delivery
+     */
+    async sendTestEmail(token) {
+      const res = await fetch(`${this.baseUrl}/admin/test-email`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to dispatch test email');
+      return data;
+    },
   };
 
   window.W3Api = W3Api;

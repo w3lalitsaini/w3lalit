@@ -3724,3 +3724,66 @@ select.form-input option {
   color: var(--text-secondary);
   font-weight: 500;
 }
+
+
+/* -------------------------------------------------------------
+   36. Admin Panel Interactive Utilities & Tabs
+   ------------------------------------------------------------- */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .md\:items-center {
+    align-items: center;
+  }
+}
+
+.tab-trigger {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition-fast);
+}
+
+.tab-pane {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.filter-inquiries {
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* --- Global Grid Utilities --- */
+.grid {
+  display: grid;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
