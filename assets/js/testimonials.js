@@ -1,10 +1,9 @@
 /**
- * W3 LALIT PORTFOLIO — INTERACTIVE TESTIMONIALS CAROUSEL
- * Single active card focus, touch/swipe detection, keyboard arrow navigation, and tab visibility pause
+ * W3 LALIT PORTFOLIO — INTERACTIVE TESTIMONIALS CAROUSEL & BACKEND LOADER
+ * Single active card focus, touch/swipe detection, keyboard arrow navigation, and backend hydration
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  const carouselTrack = document.getElementById('testimonialTrack');
+window.initTestimonialCarousel = function initTestimonialCarousel() {
   const slides = document.querySelectorAll('.testimonial-slide');
   const prevBtn = document.getElementById('testimonialPrevBtn');
   const nextBtn = document.getElementById('testimonialNextBtn');
@@ -193,4 +192,37 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize
   updateUI(0);
   startAutoplay();
+};
+
+document.addEventListener('DOMContentLoaded', async () => {
+  window.initTestimonialCarousel();
+
+  // Hydrate full reviews grid on testimonials.html if present
+  const fullGrid = document.getElementById('testimonialsFullGrid');
+  if (fullGrid && window.W3Api && typeof window.W3Api.getTestimonials === 'function') {
+    const data = await window.W3Api.getTestimonials();
+    if (Array.isArray(data) && data.length > 0) {
+      const normalizeImg = (p) => (!p ? '/assets/images/avatars/john.jpg' : p.startsWith('http') || p.startsWith('/') ? p : `/${p}`);
+      fullGrid.innerHTML = data
+        .map((t) => `
+          <article class="card-editorial p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="testimonial-quote-mark" style="font-size: 2rem; line-height: 1;">“</span>
+                <div class="testimonial-stars" style="color: #f59e0b;">${'★'.repeat(t.rating || 5)}</div>
+              </div>
+              <p class="font-body-md text-muted mb-4">"${t.quote}"</p>
+            </div>
+            <div class="testimonial-author" style="border-top: 1px solid var(--color-border-hairline); padding-top: 12px;">
+              <img src="${normalizeImg(t.avatar)}" alt="${t.name}" class="testimonial-avatar" width="42" height="42" loading="lazy">
+              <div>
+                <h3 class="testimonial-name" style="font-size: 0.95rem;">${t.name}</h3>
+                <p class="testimonial-role font-label-mono" style="font-size: 0.72rem;">${t.role}${t.company ? ` @ ${t.company}` : ''}</p>
+              </div>
+            </div>
+          </article>
+        `)
+        .join('');
+    }
+  }
 });

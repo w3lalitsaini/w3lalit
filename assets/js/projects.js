@@ -30,8 +30,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentCategory = 'all';
   let currentTag = 'all';
-  let currentSearchQuery = '';
+  const urlParams = new URLSearchParams(window.location.search);
+  let currentSearchQuery = urlParams.get('search') || '';
+  if (searchInput && currentSearchQuery) {
+    searchInput.value = currentSearchQuery;
+  }
   let currentView = 'grid'; // 'grid' | 'list'
+
+  const normalizeImg = (p) => (!p ? '/assets/images/projects/portfolio.jpg' : p.startsWith('http') || p.startsWith('/') ? p : `/${p}`);
 
   function renderProjects() {
     const query = currentSearchQuery.toLowerCase().trim();
@@ -68,27 +74,30 @@ document.addEventListener('DOMContentLoaded', () => {
     projectsGrid.className = currentView === 'list' ? 'projects-list-view' : 'projects-grid';
 
     projectsGrid.innerHTML = filtered.map(p => {
+      const imgPath = normalizeImg(p.image);
+      const detailUrl = `/pages/project-detail.html?slug=${encodeURIComponent(p.slug)}`;
+      const tags = Array.isArray(p.tags) ? p.tags : [];
       if (currentView === 'list') {
         return `
           <article class="project-list-card" data-category="${p.category}">
             <div class="project-list-media">
-              <img src="${p.image}" alt="${p.title}" loading="lazy" data-lightbox="${p.image}" data-caption="${p.title} - ${p.subtitle}">
+              <img src="${imgPath}" alt="${p.title}" loading="lazy" data-lightbox="${imgPath}" data-caption="${p.title} - ${p.subtitle}">
             </div>
             <div class="project-list-body">
               <div class="project-list-header">
                 <div>
-                  <span class="project-category-badge">${p.category.toUpperCase()}</span>
-                  <h3 class="project-title"><a href="project-detail.html?slug=${p.slug}">${p.title}</a></h3>
-                  <p class="project-subtitle">${p.subtitle}</p>
+                  <span class="project-category-badge">${(p.category || 'web').toUpperCase()}</span>
+                  <h3 class="project-title"><a href="${detailUrl}">${p.title}</a></h3>
+                  <p class="project-subtitle">${p.subtitle || ''}</p>
                 </div>
-                <div class="project-list-year font-label-mono">${p.date}</div>
+                <div class="project-list-year font-label-mono">${p.date || ''}</div>
               </div>
-              <p class="project-desc">${p.summary}</p>
+              <p class="project-desc">${p.summary || ''}</p>
               <div class="project-tags">
-                ${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
+                ${tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
               </div>
               <div class="project-action-row">
-                <a class="btn-primary btn-sm" href="project-detail.html?slug=${p.slug}">
+                <a class="btn-primary btn-sm" href="${detailUrl}">
                   <span>Case Study</span>
                   <i class="material-symbols-outlined">arrow_forward</i>
                 </a>
@@ -96,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <span>Live Demo</span>
                   <i class="material-symbols-outlined">north_east</i>
                 </a>
-                <button class="project-icon-btn" type="button" data-copy="${window.location.origin}/project-detail.html?slug=${p.slug}" title="Copy project link" aria-label="Copy project link">
+                <button class="project-icon-btn" type="button" data-copy="${window.location.origin}${detailUrl}" title="Copy project link" aria-label="Copy project link">
                   <i class="material-symbols-outlined">link</i>
                 </button>
               </div>
@@ -105,24 +114,24 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
       }
 
-      // Default Grid Card
+      // Default Compact Grid Card
       return `
         <article class="project-card" data-category="${p.category}">
           <div class="project-media">
             <div class="project-status">LIVE</div>
-            <img src="${p.image}" alt="${p.title}" loading="lazy" data-lightbox="${p.image}" data-caption="${p.title} - ${p.subtitle}">
+            <img src="${imgPath}" alt="${p.title}" loading="lazy" data-lightbox="${imgPath}" data-caption="${p.title} - ${p.subtitle}">
           </div>
           <div class="project-content">
             <div class="project-tags">
-              ${p.tags.slice(0, 3).map(t => `<span class="project-tag">${t}</span>`).join('')}
-              ${p.tags.length > 3 ? `<span class="project-tag">+${p.tags.length - 3}</span>` : ''}
+              ${tags.slice(0, 3).map(t => `<span class="project-tag">${t}</span>`).join('')}
+              ${tags.length > 3 ? `<span class="project-tag">+${tags.length - 3}</span>` : ''}
             </div>
             <h3 class="project-title">
-              <a href="project-detail.html?slug=${p.slug}" class="project-title-link">${p.title}</a>
+              <a href="${detailUrl}" class="project-title-link">${p.title}</a>
             </h3>
-            <p class="project-desc">${p.summary}</p>
+            <p class="project-desc">${p.summary || p.subtitle || ''}</p>
             <div class="project-action-row">
-              <a class="btn-secondary btn-sm" href="project-detail.html?slug=${p.slug}">
+              <a class="btn-secondary btn-sm" href="${detailUrl}">
                 <span>Case Study</span>
                 <i class="material-symbols-outlined">arrow_forward</i>
               </a>
@@ -131,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <span>Visit</span>
                   <i class="material-symbols-outlined">open_in_new</i>
                 </a>
-                <button class="project-icon-btn" type="button" data-copy="${window.location.origin}/project-detail.html?slug=${p.slug}" title="Copy project link" aria-label="Copy project link">
+                <button class="project-icon-btn" type="button" data-copy="${window.location.origin}${detailUrl}" title="Copy project link" aria-label="Copy project link">
                   <i class="material-symbols-outlined">share</i>
                 </button>
               </div>

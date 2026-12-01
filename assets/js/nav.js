@@ -63,24 +63,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // Active Navigation Link Highlighting (Multi-page + Anchor aware)
+  // Active Navigation Link Highlighting (Multi-page + /pages/ + Anchor aware)
   // -------------------------------------------------------------
   const currentPath = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
+  const currentPage = currentPath.split('/').pop().replace('.html', '') || 'index';
   const navLinks = document.querySelectorAll('.nav-link, .drawer-link');
 
   navLinks.forEach(link => {
     const href = link.getAttribute('href');
     if (!href) return;
 
-    // Clean href to match pathname
     const cleanHref = href.split('#')[0].toLowerCase().replace(/\/$/, '') || '/';
-    const isExact = (cleanHref === currentPath) ||
-      (currentPath === '' && (cleanHref === '/' || cleanHref === 'index.html')) ||
-      (currentPath.endsWith('/index.html') && cleanHref === '/');
+    const linkPage = cleanHref.split('/').pop().replace('.html', '') || 'index';
+    const isMatch = (currentPage === linkPage) || (currentPath === '/' && linkPage === 'index');
 
-    const isSubPath = cleanHref !== '/' && cleanHref !== 'index.html' && currentPath.includes(cleanHref.replace('.html', ''));
-
-    if (isExact || isSubPath) {
+    if (isMatch) {
       link.classList.add('active');
     } else {
       link.classList.remove('active');

@@ -6,8 +6,20 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/pages/index.html"
+    },
+    {
       "source": "/projects/:slug",
-      "destination": "/project-detail.html?slug=:slug"
+      "destination": "/pages/project-detail.html?slug=:slug"
+    },
+    {
+      "source": "/:page(about|admin|contact|experience|project-detail|projects|services|skills|testimonials|404)",
+      "destination": "/pages/:page.html"
+    },
+    {
+      "source": "/:page(about|admin|contact|experience|project-detail|projects|services|skills|testimonials|404).html",
+      "destination": "/pages/:page.html"
     }
   ]
 }
