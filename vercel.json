@@ -1,25 +1,31 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "echo 'Static HTML build'",
   "outputDirectory": ".",
-  "cleanUrls": true,
-  "trailingSlash": false,
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/pages/index.html"
-    },
-    {
-      "source": "/projects/:slug",
-      "destination": "/pages/project-detail.html?slug=:slug"
-    },
-    {
-      "source": "/:page(about|admin|contact|experience|project-detail|projects|services|skills|testimonials|404)",
-      "destination": "/pages/:page.html"
-    },
-    {
-      "source": "/:page(about|admin|contact|experience|project-detail|projects|services|skills|testimonials|404).html",
-      "destination": "/pages/:page.html"
-    }
+    { "source": "/pages/:path*", "destination": "/pages/:path*" },
+    { "source": "/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/", "destination": "/pages/index.html" },
+    { "source": "/index.html", "destination": "/pages/index.html" },
+    { "source": "/about", "destination": "/pages/about.html" },
+    { "source": "/about.html", "destination": "/pages/about.html" },
+    { "source": "/projects", "destination": "/pages/projects.html" },
+    { "source": "/projects.html", "destination": "/pages/projects.html" },
+    { "source": "/projects/:slug", "destination": "/pages/project-detail.html?slug=:slug" },
+    { "source": "/project-detail", "destination": "/pages/project-detail.html" },
+    { "source": "/project-detail.html", "destination": "/pages/project-detail.html" },
+    { "source": "/skills", "destination": "/pages/skills.html" },
+    { "source": "/skills.html", "destination": "/pages/skills.html" },
+    { "source": "/experience", "destination": "/pages/experience.html" },
+    { "source": "/experience.html", "destination": "/pages/experience.html" },
+    { "source": "/services", "destination": "/pages/services.html" },
+    { "source": "/services.html", "destination": "/pages/services.html" },
+    { "source": "/testimonials", "destination": "/pages/testimonials.html" },
+    { "source": "/testimonials.html", "destination": "/pages/testimonials.html" },
+    { "source": "/contact", "destination": "/pages/contact.html" },
+    { "source": "/contact.html", "destination": "/pages/contact.html" },
+    { "source": "/admin", "destination": "/pages/admin.html" },
+    { "source": "/admin.html", "destination": "/pages/admin.html" }
   ]
 }
