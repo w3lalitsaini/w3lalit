@@ -10,7 +10,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const receiptCard = document.getElementById('submissionReceipt');
   const messageInput = document.getElementById('message');
   const charCounter = document.getElementById('messageCharCounter');
+  const serverStatusEl = document.getElementById('contactServerStatus');
+  const clearDraftBtn = document.getElementById('clearDraftBtn');
   const DRAFT_KEY = 'w3lalit_contact_draft_v1';
+
+  // Wake up Render backend & display live server status
+  if (serverStatusEl && window.W3Api) {
+    window.W3Api.checkHealth().then((health) => {
+      if (health && health.status === 'online') {
+        serverStatusEl.textContent = 'Inquiry Server: Online & Ready';
+      } else {
+        serverStatusEl.textContent = 'Server Sleeping (Auto-Wake Active) • Direct WhatsApp Ready';
+      }
+    });
+  }
+
+  if (clearDraftBtn && contactForm) {
+    clearDraftBtn.addEventListener('click', () => {
+      localStorage.removeItem(DRAFT_KEY);
+      contactForm.reset();
+      clearDraftBtn.style.display = 'none';
+      if (charCounter) charCounter.textContent = '0 / 2000 characters';
+      if (window.showToast) window.showToast('Saved draft cleared.', 'info');
+    });
+  }
 
   let selectedBudget = 'Flexible / Discuss';
   let selectedUrgency = 'Standard (2-4 Weeks)';
@@ -83,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
       if (saved) {
+        if (clearDraftBtn) clearDraftBtn.style.display = 'inline-flex';
         if (saved.name && contactForm.querySelector('#name')) contactForm.querySelector('#name').value = saved.name;
         if (saved.email && contactForm.querySelector('#email')) contactForm.querySelector('#email').value = saved.email;
         if (saved.phone && contactForm.querySelector('#phone')) contactForm.querySelector('#phone').value = saved.phone;
@@ -196,16 +220,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       let result;
-      if (window.W3Api) {
-        result = await window.W3Api.submitContact(payload);
-      } else {
+      const sendRequest = async () => {
+        if (window.W3Api) {
+          return await window.W3Api.submitContact(payload);
+        }
         const response = await fetch('https://w3lalit-backend.onrender.com/contact/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(payload),
         });
-        result = await response.json();
-        if (!response.ok) throw new Error(result.message || 'Submission error');
+        const json = await response.json();
+        if (!response.ok) throw new Error(json.message || 'Submission error');
+        return json;
+      };
+
+      try {
+        result = await sendRequest();
+      } catch (firstErr) {
+        // Automatic retry once if Render Free Tier is cold-starting
+        if (formStatus) {
+          formStatus.textContent = 'Waking up server & retrying automatically...';
+        }
+        await new Promise((r) => setTimeout(r, 2500));
+        result = await sendRequest();
       }
 
       if (formStatus) {

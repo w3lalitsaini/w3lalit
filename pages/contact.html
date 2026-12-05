@@ -170,6 +170,11 @@
         <p class="font-body-md text-muted">
           Fill out the inquiry form below or reach out directly via email or WhatsApp. I typically respond within 24 hours with architectural thoughts and pricing estimates.
         </p>
+
+        <div class="contact-status-banner">
+          <span class="status-indicator"></span>
+          <span id="contactServerStatus">Checking inquiry server connection...</span>
+        </div>
       </header>
 
       <!-- -------------------------------------------------------------
@@ -181,7 +186,10 @@
           <!-- Left Column: Form -->
           <div class="contact-form-pane">
             <div class="card-editorial p-4">
-              <h2 class="font-headline-sm mb-3">Send a Direct Message</h2>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="font-headline-sm" style="margin: 0;">Send a Direct Message</h2>
+                <button type="button" id="clearDraftBtn" class="btn-outline" style="padding: 4px 10px; font-size: 0.72rem; display: none;">Clear Draft</button>
+              </div>
 
               <!-- Status Banner -->
               <div id="formStatus" style="display: none;" class="form-status-alert mb-3" role="alert"></div>
@@ -269,6 +277,22 @@
 
               <!-- Confirmed Submission Receipt Card -->
               <div id="submissionReceipt" class="submission-receipt-card" style="display: none;"></div>
+
+              <!-- Reliability & Trust Guarantees -->
+              <div class="contact-trust-grid">
+                <div class="contact-trust-pill">
+                  <i class="material-symbols-outlined">schedule</i>
+                  <span>&lt; 24h Response SLA</span>
+                </div>
+                <div class="contact-trust-pill">
+                  <i class="material-symbols-outlined">lock</i>
+                  <span>100% Confidential / NDA</span>
+                </div>
+                <div class="contact-trust-pill">
+                  <i class="material-symbols-outlined">backup</i>
+                  <span>Auto-Saved Draft</span>
+                </div>
+              </div>
             </div>
           </div>
 

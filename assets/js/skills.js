@@ -24,6 +24,7 @@
     if (n.includes('postgres')) return `${DEVICON_BASE}/postgresql/postgresql-original.svg`;
     if (n.includes('mysql') || n.includes('sql')) return `${DEVICON_BASE}/mysql/mysql-original.svg`;
     if (n.includes('redis')) return `${DEVICON_BASE}/redis/redis-original.svg`;
+    if (n.includes('core web') || n.includes('seo') || n.includes('lighthouse')) return `${DEVICON_BASE}/chrome/chrome-original.svg`;
     if (n.includes('git')) return `${DEVICON_BASE}/git/git-original.svg`;
     if (n.includes('vercel') || n.includes('cloud') || n.includes('render')) return `${DEVICON_BASE}/vercel/vercel-original.svg`;
     if (n.includes('docker')) return `${DEVICON_BASE}/docker/docker-original.svg`;
@@ -128,6 +129,15 @@
       if (countLabel) {
         countLabel.textContent = `Showing ${filtered.length} of ${allSkills.length} verified capabilities`;
       }
+
+      const elTotal = document.getElementById('statSkillsTotal');
+      const elFront = document.getElementById('statSkillsFrontend');
+      const elBack = document.getElementById('statSkillsBackend');
+      const elInfra = document.getElementById('statSkillsInfra');
+      if (elTotal) elTotal.textContent = allSkills.length;
+      if (elFront) elFront.textContent = allSkills.filter((s) => s.category === 'frontend').length;
+      if (elBack) elBack.textContent = allSkills.filter((s) => s.category === 'backend').length;
+      if (elInfra) elInfra.textContent = allSkills.filter((s) => s.category === 'database' || s.category === 'tools').length;
 
       if (filtered.length === 0) {
         dynamicContainer.innerHTML = `
